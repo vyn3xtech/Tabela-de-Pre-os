@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vynex.tech – Tabela de Preços</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #15151e;
+    --border: #2a2a3a;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --green: #00ffb3;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow blob */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 14vw, 80px);
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 0 auto 36px;
+    width: 80%;
+    opacity: 0.4;
+  }
+
+  /* PRICE CARDS */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-left: 4px;
+    opacity: 0.8;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.18s; }
+  .card:nth-child(3) { animation-delay: 0.26s; }
+  .card:nth-child(4) { animation-delay: 0.34s; }
+  .card:nth-child(5) { animation-delay: 0.42s; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    border-radius: 12px 0 0 12px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .card:hover {
+    border-color: rgba(0,229,255,0.35);
+    transform: translateX(4px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card.highlight {
+    border-color: rgba(0,229,255,0.3);
+    background: linear-gradient(135deg, #15151e 0%, #1a1428 100%);
+  }
+
+  .card.highlight::before { opacity: 1; }
+
+  .service-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .service-name span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .price {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .price small {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* PROMO BANNER */
+  .promo {
+    background: linear-gradient(135deg, rgba(0,255,179,0.08) 0%, rgba(0,229,255,0.05) 100%);
+    border: 1px solid rgba(0,255,179,0.25);
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.5s 0.5s ease both;
+  }
+
+  .promo-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .promo-text {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .promo-text strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin-bottom: 2px;
+    font-weight: 400;
+  }
+
+  /* PARCELAMENTO */
+  .installment {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.5s 0.55s ease both;
+  }
+
+  .installment-icon { font-size: 20px; flex-shrink: 0; }
+
+  .installment-text {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .installment-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* FOOTER CONTACTS */
+  .contacts {
+    display: flex;
+    gap: 10px;
+    animation: fadeUp 0.5s 0.6s ease both;
+  }
+
+  .contact-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+  }
+
+  .contact-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c4a);
+    color: #fff;
+  }
+
+  .btn-insta {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+  }
+
+  .contact-icon { font-size: 16px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo">VYNEX</div>
+    <div class="tagline">Assistência Técnica · Tech Support</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">// Serviços & Preços</div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="service-name">Limpeza</div>
+      <div class="price"><small>R$</small> 70</div>
+    </div>
+
+    <div class="card">
+      <div class="service-name">Formatação</div>
+      <div class="price"><small>R$</small> 70</div>
+    </div>
+
+    <div class="card">
+      <div class="service-name">Limpeza + Pasta Térmica</div>
+      <div class="price"><small>R$</small> 90</div>
+    </div>
+
+    <div class="card highlight">
+      <div class="service-name">
+        Formatação + Limpeza + Pasta Térmica
+        <span>Combo completo</span>
+      </div>
+      <div class="price"><small>R$</small> 130</div>
+    </div>
+
+    <div class="card">
+      <div class="service-name">Montagem de PC</div>
+      <div class="price"><small>R$</small> 100</div>
+    </div>
+
+  </div>
+
+  <div class="promo">
+    <div class="promo-icon">🎁</div>
+    <div class="promo-text">
+      <strong>Bônus em todo serviço</strong>
+      Fechando qualquer serviço, limpeza de teclado e mouse inclusa — sem custo adicional!
+    </div>
+  </div>
+
+  <div class="installment">
+    <div class="installment-icon">💳</div>
+    <div class="installment-text">
+      Parcelamos em até <strong>12x com juros</strong>
+    </div>
+  </div>
+
+  <div class="contacts">
+    <a class="contact-btn btn-whatsapp" href="https://wa.me/5543984490336" target="_blank">
+      <span class="contact-icon">💬</span>
+      (43) 98449-0336
+    </a>
+    <a class="contact-btn btn-insta" href="https://instagram.com/vynex.tech" target="_blank">
+      <span class="contact-icon">📷</span>
+      @vynex.tech
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
